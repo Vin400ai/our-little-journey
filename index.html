@@ -324,6 +324,21 @@ header { border-block: 0; border-bottom: 1px solid #e7c8c4; background: #fff9ef;
   font-size: clamp(.65rem, 2vw, .8rem);
 }
 .memory-window .missing-photo .motif { width: clamp(1.5rem, 30%, 3rem); }
+.memory-window .hinge-introduction {
+  gap: .35rem;
+  padding: .35rem;
+  font: 400 clamp(.75rem, 2.1vw, .95rem)/1.35 system-ui, sans-serif;
+}
+.memory-window .hinge-introduction h3 {
+  margin: 0;
+  color: #fff2df;
+  font: 700 clamp(.78rem, 2.3vw, 1.05rem)/1.2 var(--mono);
+  letter-spacing: normal;
+}
+.memory-window .hinge-introduction p {
+  margin: 0;
+  color: inherit;
+}
 .console-bottom { padding: .95rem .15rem .05rem; }
 .console-buttons { display: flex; gap: .6rem; flex-wrap: wrap; }
 .button {
@@ -443,6 +458,10 @@ footer { background: #fff9ef; }
     </figure>
   </div>
 </template>
+<template id="hinge-introduction-template">
+  <h3>Hey, I’m Vinay.</h3>
+  <p>I wanted to make you smile, so I made you a little website. ☺️</p>
+</template>
 <template id="finish-scene">
   <div class="scene-copy">
     <h2 tabindex="-1">For you, Bhoomika.</h2>
@@ -531,12 +550,16 @@ function populateMemory(container, moment) {
       .format(new Date(moment.date + 'T12:00:00'));
     date.hidden = false;
   }
+  const placeholder = container.querySelector('.missing-photo');
   if (moment.photo) {
     const photo = container.querySelector('img');
     photo.src = moment.photo;
     photo.alt = 'Photo from ' + moment.title;
     photo.hidden = false;
-    container.querySelector('.missing-photo').hidden = true;
+    placeholder.hidden = true;
+  } else if (moment.id === 'hinge') {
+    placeholder.classList.add('hinge-introduction');
+    placeholder.replaceChildren($('hinge-introduction-template').content.cloneNode(true));
   }
 }
 
