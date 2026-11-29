@@ -560,10 +560,12 @@ function showStatus(message) {
 
 let stage = -1;
 const closingScenes = ['portrait', 'introduction'];
+const hiddenMomentIds = new Set(['hinge']);
 
 function datedMoments() {
   const orderKey = moment => moment.id === 'hinge' ? '' : (moment.date || '9999');
-  return [...moments].sort((first, second) => orderKey(first).localeCompare(orderKey(second)));
+  return moments.filter(moment => !hiddenMomentIds.has(moment.id))
+    .sort((first, second) => orderKey(first).localeCompare(orderKey(second)));
 }
 
 function populateMemory(container, moment) {
@@ -635,7 +637,7 @@ function setTimeline(open, moveFocus = false) {
 }
 
 $('advance').addEventListener('click', () => {
-  stage = stage >= moments.length + closingScenes.length - 1 ? -1 : stage + 1;
+  stage = stage >= datedMoments().length + closingScenes.length - 1 ? -1 : stage + 1;
   renderPlayer(true);
 });
 $('previous').addEventListener('click', () => {
